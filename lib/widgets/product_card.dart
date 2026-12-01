@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:productes_app/models/products.dart';
 
 class ProductCard extends StatelessWidget {
-  const ProductCard({Key? key}) : super(key: key);
+  final Product product;
+  const ProductCard({Key? key, required this.product}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -15,11 +17,11 @@ class ProductCard extends StatelessWidget {
         child: Stack(
           alignment: Alignment.bottomLeft,
           children: [
-            _BackgroudWidget(),
-            _ProductDetails(),
-            Positioned(top: 0, right: 0, child: _PriceTag()),
+            _BackgroudWidget(product.picture),
+            _ProductDetails(product.name, product.id ?? ''),
+            Positioned(top: 0, right: 0, child: _PriceTag(product.price)),
             //TODO: Mostrar de forma condicional depenent de si el producte està disponible o no
-            Positioned(top: 0, left: 0, child: _Availability()),
+            Positioned(top: 0, left: 0, child: _Availability(product.available)),
           ],
         ),
       ),
@@ -40,10 +42,10 @@ class ProductCard extends StatelessWidget {
 }
 
 class _BackgroudWidget extends StatelessWidget {
-  const _BackgroudWidget({
-    Key? key,
-  }) : super(key: key);
+  const _BackgroudWidget(this.url, {Key? key}) : super(key: key);
 
+  final String? url;
+  
   @override
   Widget build(BuildContext context) {
     return ClipRRect(
@@ -53,7 +55,7 @@ class _BackgroudWidget extends StatelessWidget {
         height: 400,
         child: FadeInImage(
           placeholder: AssetImage('assets/jar-loading.gif'),
-          image: NetworkImage('https://via.placeholder.com/400x300/f6f6f6'),
+          image: NetworkImage( url ?? 'assets/no-image.png' ),
           fit: BoxFit.cover,
         ),
       ),
@@ -62,9 +64,12 @@ class _BackgroudWidget extends StatelessWidget {
 }
 
 class _ProductDetails extends StatelessWidget {
-  const _ProductDetails({
+  const _ProductDetails(this.name, this.id, {
     Key? key,
   }) : super(key: key);
+
+  final String name;
+  final String id;
 
   @override
   Widget build(BuildContext context) {
@@ -79,7 +84,7 @@ class _ProductDetails extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Disc dur',
+              name,
               style: TextStyle(
                   fontSize: 20,
                   color: Colors.white,
@@ -88,7 +93,7 @@ class _ProductDetails extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
             ),
             Text(
-              'Id producte',
+              id,
               style: TextStyle(fontSize: 10, color: Colors.white),
             ),
           ],
@@ -107,10 +112,10 @@ class _ProductDetails extends StatelessWidget {
 }
 
 class _PriceTag extends StatelessWidget {
-  const _PriceTag({
+  const _PriceTag(this.price, {
     Key? key,
   }) : super(key: key);
-
+  final double price;
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -119,7 +124,7 @@ class _PriceTag extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 10),
           child: Text(
-            '99€',
+            price.toString(),
             style: TextStyle(fontSize: 20, color: Colors.white),
           ),
         ),
@@ -139,10 +144,13 @@ class _PriceTag extends StatelessWidget {
 }
 
 class _Availability extends StatelessWidget {
-  const _Availability({
+  const _Availability(this.avilability, {
     Key? key,
   }) : super(key: key);
 
+  final bool avilability;
+  
+  
   @override
   Widget build(BuildContext context) {
     return Container(

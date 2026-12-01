@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:provider/provider.dart';
+import 'package:productes_app/services/products_service.dart';
 import 'package:productes_app/widgets/widgets.dart';
 
 import '../ui/input_decorations.dart';
@@ -42,6 +44,7 @@ class ProductScreen extends StatelessWidget {
                         print('Fora imatge');
                       }else {
                         print('Tenim imatge '+photo.path);
+                        final productsService = Provider.of<ProductsService>(context, listen: false);
                         productsService.updateSelectedProductImage(photo.path);
                       }
                     },

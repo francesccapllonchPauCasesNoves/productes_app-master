@@ -1,10 +1,11 @@
 import 'dart:convert';
+import 'dart:ffi';
 
 class Product {
     final bool available;
     final String name;
-    final String? picture;
-    final int price;
+    String? picture;
+    final double price;
 
     String? id;
 
@@ -20,10 +21,10 @@ class Product {
     String toJson() => json.encode(toMap());
 
     factory Product.fromMap(Map<String, dynamic> json) => Product(
-        available: json["available"],
-        name: json["name"],
+        available: json["available"] ?? false,
+        name: json["name"] ?? 'No nom',
         picture: json["picture"],
-        price: json["price"],
+        price: (json["price"] ?? 0).toDouble(),
     );
 
     Map<String, dynamic> toMap() => {

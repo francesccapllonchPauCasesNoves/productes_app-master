@@ -9,8 +9,10 @@ class AppState extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MultiProvider(providers: [
-      ChangeNotifierProvider(create: (_) => ProductsService())
+    return MultiProvider(
+      providers: [
+      ChangeNotifierProvider(
+        create: (_) => ProductsService())
     ],
     child: MyApp(),
     );
@@ -23,7 +25,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Productes App',
-      initialRoute: 'login',
+      initialRoute: 'home',
       routes: {
         'login': (_) => LoginScreen(),
         'home': (_) => HomeScreen(),
