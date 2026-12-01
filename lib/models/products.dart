@@ -6,6 +6,8 @@ class Product {
     final String? picture;
     final int price;
 
+    String? id;
+
     Product({
         required this.available,
         required this.name,
