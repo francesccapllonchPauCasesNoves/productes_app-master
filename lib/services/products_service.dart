@@ -8,14 +8,14 @@ class ProductsService extends ChangeNotifier {
   final String _baseurl =
       'device-streaming-600a076e-default-rtdb.firebaseio.com';
   final List<Product> products = [];
+  late Product selectedProduct;
 
   bool isLoading = true;
   String? errorMessage;
 
-  Product? selectedProduct;
 
   ProductsService() {
-    this.loadProducts();
+    loadProducts();
   }
 
   Future<void> loadProducts() async {

@@ -11,22 +11,30 @@ class HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final productsServide = Provider.of<ProductsService>(context);
     print('BUILD HOMESCREEN -> isLoading: ${productsServide.isLoading} | count: ${productsServide.products.length}');
-    if (productsServide.isLoading) return LoadingScreen();
+    if (productsServide.isLoading) return const LoadingScreen();
 
     return Scaffold(
       appBar: AppBar(
-        title: Text('Productes'),
+        title: const Text('Productes'),
       ),
       body: ListView.builder(
-          itemCount: productsServide.products.length,
-          itemBuilder: (BuildContext context, int index) => 
-                  ProductCard(
-                    product: productsServide.products[index],
-                  ),
-              ),
+        itemCount: productsServide.products.length,
+        itemBuilder: (BuildContext context, int index) => GestureDetector(
+          child: ProductCard(
+            product: productsServide.products[index],
+          ),      
+          onTap: (){
+            productsServide.selectedProduct =
+              productsServide.products[index].copy();
+            Navigator.of(context).pushNamed('product');
+          }
+        )          
+      ),
       floatingActionButton: FloatingActionButton(
-        child: Icon(Icons.add),
-        onPressed: () {},
+        child: const Icon(Icons.add),
+        onPressed: () {
+          
+        },
       ),
     );
   }

@@ -7,12 +7,12 @@ class InputDecorations {
     IconData? prefixIcon,
   }) {
     return InputDecoration(
-      enabledBorder: UnderlineInputBorder(
+      enabledBorder: const UnderlineInputBorder(
         borderSide: BorderSide(
           color: Colors.deepPurple,
         ),
       ),
-      focusedBorder: UnderlineInputBorder(
+      focusedBorder: const UnderlineInputBorder(
         borderSide: BorderSide(
           color: Colors.deepPurple,
           width: 2,
@@ -20,7 +20,7 @@ class InputDecorations {
       ),
       hintText: hintText,
       labelText: labelText,
-      labelStyle: TextStyle(color: Colors.grey),
+      labelStyle: const TextStyle(color: Colors.grey),
       prefixIcon: prefixIcon != null
           ? Icon(prefixIcon, color: Colors.deepPurple)
           : null,

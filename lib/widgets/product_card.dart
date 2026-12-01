@@ -8,20 +8,21 @@ class ProductCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 20),
+      padding: const EdgeInsets.symmetric(horizontal: 20),
       child: Container(
-        margin: EdgeInsets.only(top: 30, bottom: 50),
+        margin: const EdgeInsets.only(top: 30, bottom: 50),
         width: double.infinity,
         height: 400,
         decoration: _cardBorders(),
         child: Stack(
           alignment: Alignment.bottomLeft,
           children: [
-            _BackgroudWidget(product.picture),
-            _ProductDetails(product.name, product.id ?? ''),
-            Positioned(top: 0, right: 0, child: _PriceTag(product.price)),
+            _BackgroudWidget(url :product.picture),
+            _ProductDetails(name: product.name, subtitle: product.id!),
+            Positioned(top: 0, right: 0, child: _PriceTag(price: product.price)),
             //TODO: Mostrar de forma condicional depenent de si el producte està disponible o no
-            Positioned(top: 0, left: 0, child: _Availability(product.available)),
+            if(!product.available)
+            Positioned(top: 0, left: 0, child: _Availability(avilability: product.available)),
           ],
         ),
       ),
@@ -31,7 +32,7 @@ class ProductCard extends StatelessWidget {
   BoxDecoration _cardBorders() => BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(25),
-        boxShadow: [
+        boxShadow: const [
           BoxShadow(
             color: Colors.black12,
             offset: Offset(0, 7),
@@ -42,19 +43,22 @@ class ProductCard extends StatelessWidget {
 }
 
 class _BackgroudWidget extends StatelessWidget {
-  const _BackgroudWidget(this.url, {Key? key}) : super(key: key);
-
   final String? url;
+  const _BackgroudWidget({Key? key, this.url}) : super(key: key);
   
   @override
   Widget build(BuildContext context) {
     return ClipRRect(
       borderRadius: BorderRadius.circular(25),
-      child: Container(
+      child: SizedBox(
         width: double.infinity,
         height: 400,
-        child: FadeInImage(
-          placeholder: AssetImage('assets/jar-loading.gif'),
+        child: url == null 
+        ? const Image(image: AssetImage('assets/bo-image.png'),
+                fit: BoxFit.cover,
+        )
+        : FadeInImage(
+          placeholder: const AssetImage('assets/jar-loading.gif'),
           image: NetworkImage( url ?? 'assets/no-image.png' ),
           fit: BoxFit.cover,
         ),
@@ -64,19 +68,18 @@ class _BackgroudWidget extends StatelessWidget {
 }
 
 class _ProductDetails extends StatelessWidget {
-  const _ProductDetails(this.name, this.id, {
-    Key? key,
-  }) : super(key: key);
-
   final String name;
-  final String id;
+  final String subtitle;
+  const _ProductDetails({
+    Key? key, required this.name, required this.subtitle,
+  }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.only(right: 50),
+      padding: const EdgeInsets.only(right: 50),
       child: Container(
-        padding: EdgeInsets.symmetric(horizontal: 15, vertical: 15),
+        padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 15),
         width: double.infinity,
         height: 80,
         decoration: _buildBoxDecoration(),
@@ -85,7 +88,7 @@ class _ProductDetails extends StatelessWidget {
           children: [
             Text(
               name,
-              style: TextStyle(
+              style: const TextStyle(
                   fontSize: 20,
                   color: Colors.white,
                   fontWeight: FontWeight.bold),
@@ -93,8 +96,8 @@ class _ProductDetails extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
             ),
             Text(
-              id,
-              style: TextStyle(fontSize: 10, color: Colors.white),
+              subtitle,
+              style: const TextStyle(fontSize: 10, color: Colors.white),
             ),
           ],
         ),
@@ -102,7 +105,7 @@ class _ProductDetails extends StatelessWidget {
     );
   }
 
-  BoxDecoration _buildBoxDecoration() => BoxDecoration(
+  BoxDecoration _buildBoxDecoration() => const BoxDecoration(
         color: Colors.indigo,
         borderRadius: BorderRadius.only(
           bottomLeft: Radius.circular(25),
@@ -112,10 +115,11 @@ class _ProductDetails extends StatelessWidget {
 }
 
 class _PriceTag extends StatelessWidget {
-  const _PriceTag(this.price, {
-    Key? key,
-  }) : super(key: key);
   final double price;
+  const _PriceTag({
+    Key? key, required this.price
+  }) : super(key: key);
+
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -124,15 +128,15 @@ class _PriceTag extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 10),
           child: Text(
-            price.toString(),
-            style: TextStyle(fontSize: 20, color: Colors.white),
+            '$price€',
+            style: const TextStyle(fontSize: 20, color: Colors.white),
           ),
         ),
       ),
       width: 100,
       height: 70,
       alignment: Alignment.center,
-      decoration: BoxDecoration(
+      decoration: const BoxDecoration(
         color: Colors.indigo,
         borderRadius: BorderRadius.only(
           bottomLeft: Radius.circular(25),
@@ -143,21 +147,22 @@ class _PriceTag extends StatelessWidget {
   }
 }
 
-class _Availability extends StatelessWidget {
-  const _Availability(this.avilability, {
-    Key? key,
+class _Availability extends StatelessWidget {  
+  final bool avilability;
+  const _Availability({
+    Key? key, required this.avilability,
   }) : super(key: key);
 
-  final bool avilability;
+  
   
   
   @override
   Widget build(BuildContext context) {
     return Container(
-      child: FittedBox(
+      child: const FittedBox(
         fit: BoxFit.contain,
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 10),
+          padding: EdgeInsets.symmetric(horizontal: 10),
           child: Text(
             'Reservat',
             style: TextStyle(fontSize: 20, color: Colors.white),
@@ -169,7 +174,7 @@ class _Availability extends StatelessWidget {
       alignment: Alignment.center,
       decoration: BoxDecoration(
         color: Colors.red[300],
-        borderRadius: BorderRadius.only(
+        borderRadius: const BorderRadius.only(
           bottomRight: Radius.circular(25),
           topLeft: Radius.circular(25),
         ),
