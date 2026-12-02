@@ -1,7 +1,7 @@
 import 'dart:convert';
 
 class Product {
-    final bool available;
+    bool available;
     String name;
     String? picture;
     double price;

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:productes_app/models/products.dart';
 import 'package:productes_app/providers/product_form_provider.dart';
 import 'package:productes_app/services/services.dart';
 import 'package:provider/provider.dart';
@@ -27,9 +28,9 @@ class _productsScreenBody extends StatelessWidget {
   }) : super(key: key);
 
   final ProductsService productsService;
-
   @override
   Widget build(BuildContext context) {
+  final productForm = Provider.of<ProductFormProvider>(context);
     return Scaffold(
       body: SingleChildScrollView(
         child: Column(
@@ -57,7 +58,7 @@ class _productsScreenBody extends StatelessWidget {
                       //TODO: Implementar funcionalitat de cercar imatge de la galeria
                       final ImagePicker _picker = ImagePicker();
     
-                      final XFile? photo = await _picker.pickImage(source: ImageSource.gallery);
+                      final XFile? photo = await _picker.pickImage(source: ImageSource.camera);
     
                       if(photo == null){
                         print('Fora imatge');
@@ -85,12 +86,24 @@ class _productsScreenBody extends StatelessWidget {
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.endDocked,
       floatingActionButton: FloatingActionButton(
-          child: const Icon(Icons.save_outlined),
-          onPressed: (() {
-            //TODO: Emmagatzemar producte
-          })),
+        child: const Icon(Icons.save_outlined),
+        onPressed:
+          productsService.isSaving
+          ? null
+          : () async{
+            if(!productForm.isValidForm()) return;
+
+            final String? imageUrl = await productsService.uploadImage();
+            if(imageUrl != null) productForm.tempProduct.picture = imageUrl;
+
+            await productsService.saveOrCreateProduct(productForm.tempProduct);
+
+            if(context.mounted)Navigator.of(context).pop();
+          }       
+      ),
     );
   }
+  
 }
 
 class _ProductForm extends StatelessWidget {
@@ -106,6 +119,8 @@ class _ProductForm extends StatelessWidget {
         width: double.infinity,
         decoration: _buildBoxDecoration(),
         child: Form(
+          key: productForm.formKey,
+          autovalidateMode: AutovalidateMode.onUserInteraction,
           child: Column(
             children: [
               SizedBox(height: 10),
@@ -121,7 +136,8 @@ class _ProductForm extends StatelessWidget {
               SizedBox(height: 30),
               TextFormField(
                 initialValue: '${tempProduct.price}',
-                onChanged: (value) {if(double.tryParse(value) == null){
+                onChanged: (value) {
+                if(double.tryParse(value) == null){
                   tempProduct.price = 0;
                 }else{
                   tempProduct.price = double.parse(value);
@@ -138,9 +154,7 @@ class _ProductForm extends StatelessWidget {
                 value: tempProduct.available,
                 title: const Text('Disponible'),
                 activeColor: Colors.indigo,
-                onChanged: (value) {
-                  //TODO: Implementar
-                },
+                onChanged: productForm.updateAvaliability,
               ),
               const SizedBox(height: 30),
             ],
@@ -163,4 +177,6 @@ class _ProductForm extends StatelessWidget {
               blurRadius: 5),
         ],
       );
+
+  
 }

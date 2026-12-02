@@ -18,7 +18,7 @@ class ProductCard extends StatelessWidget {
           alignment: Alignment.bottomLeft,
           children: [
             _BackgroudWidget(url :product.picture),
-            _ProductDetails(name: product.name, subtitle: product.id!),
+            _ProductDetails(name: product.name, subtitle: product.id ?? ''),
             Positioned(top: 0, right: 0, child: _PriceTag(price: product.price)),
             //TODO: Mostrar de forma condicional depenent de si el producte està disponible o no
             if(!product.available)
@@ -54,7 +54,7 @@ class _BackgroudWidget extends StatelessWidget {
         width: double.infinity,
         height: 400,
         child: url == null 
-        ? const Image(image: AssetImage('assets/bo-image.png'),
+        ? const Image(image: AssetImage('assets/no-image.png'),
                 fit: BoxFit.cover,
         )
         : FadeInImage(

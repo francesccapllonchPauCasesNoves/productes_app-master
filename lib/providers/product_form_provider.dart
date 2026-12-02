@@ -10,6 +10,15 @@ class ProductFormProvider extends ChangeNotifier{
   ProductFormProvider(this.tempProduct);
 
   bool isValidForm(){
+    print(tempProduct.id);
+    print(tempProduct.price);
+    print(tempProduct.name);
     return formKey.currentState?.validate() ?? false;
+  }
+
+  updateAvaliability(bool value){
+    print(value);
+    this.tempProduct.available = value;
+    notifyListeners();
   }
 }
